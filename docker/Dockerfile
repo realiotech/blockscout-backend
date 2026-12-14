@@ -1,4 +1,4 @@
-FROM hexpm/elixir:1.19.4-erlang-27.3.4.6-alpine-3.22.2 AS builder-deps
+FROM hexpm/elixir:1.19.7-erlang-27.3.4.21-alpine-3.22.8 AS builder-deps
 
 WORKDIR /app
 
@@ -51,7 +51,7 @@ RUN mkdir -p /opt/release && \
     mv _build/${MIX_ENV}/rel/blockscout /opt/release
 
 ##############################################################
-FROM hexpm/elixir:1.19.4-erlang-27.3.4.6-alpine-3.22.2
+FROM hexpm/elixir:1.19.7-erlang-27.3.4.21-alpine-3.22.8
 
 WORKDIR /app
 
@@ -60,7 +60,8 @@ ARG BLOCKSCOUT_GROUP=blockscout
 ARG BLOCKSCOUT_UID=10001
 ARG BLOCKSCOUT_GID=10001
 
-RUN apk --no-cache --update add jq curl && \
+RUN apk --no-cache upgrade && \
+    apk --no-cache add jq curl && \
     addgroup --system --gid ${BLOCKSCOUT_GID} ${BLOCKSCOUT_GROUP} && \
     adduser --system --uid ${BLOCKSCOUT_UID} --ingroup ${BLOCKSCOUT_GROUP} --disabled-password --home /app ${BLOCKSCOUT_USER}
 
