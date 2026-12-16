@@ -36,14 +36,18 @@ runs:
   steps:
     - name: Set up SSH key
       shell: bash
+      env:
+        DOCKER_ARM_HOST_KEY: ${{ inputs.docker-arm-host-key }}
       run: |
         mkdir -p ~/.ssh
-        echo "${{ inputs.docker-arm-host-key }}" > ~/.ssh/id_rsa
+        printf '%s\n' "$DOCKER_ARM_HOST_KEY" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa  
     - name: Find builder
       if: ${{ inputs.docker-remote-multi-platform }}
       shell: bash
-      run: echo "BUILDER_IP=$(./.github/scripts/select-builder.sh ${{ inputs.docker-arm-host }} root ~/.ssh/id_rsa)" >> $GITHUB_ENV
+      env:
+        DOCKER_ARM_HOST: ${{ inputs.docker-arm-host }}
+      run: echo "BUILDER_IP=$(./.github/scripts/select-builder.sh "$DOCKER_ARM_HOST" root ~/.ssh/id_rsa)" >> $GITHUB_ENV
     - name: Set up SSH
       if: ${{ inputs.docker-remote-multi-platform }}
       uses: MrSquaare/ssh-setup-action@523473d91581ccbf89565e12b40faba93f2708bd # v1.1.0

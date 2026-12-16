@@ -108,6 +108,12 @@
     "webpack": "^5.99.9",
     "webpack-cli": "^6.0.1"
   },
+  "overrides": {
+    "request": {
+      "form-data": "^2.5.7",
+      "tough-cookie": "^4.1.4"
+    }
+  },
   "jest": {
     "moduleNameMapper": {
       "/css/app.scss": "<rootDir>/__mocks__/css/app.scss.js"
